@@ -9,12 +9,12 @@ The mmlong2 workflow is a continuation of [mmlong](https://github.com/SorenKarst
 ## Workflow description
 ### Core features
 * [Snakemake](https://snakemake.readthedocs.io) workflow running dependencies from a [Singularity](https://docs.sylabs.io/guides/latest/user-guide/) container for enhanced reproducibility
-* Bioinformatics tool and parameter optimizations for processing high complexity metagenomic samples
+* Bioinformatics tool and parameter optimizations for high-complexity metagenomic samples
 * Automated metagenomic assembly curation for identification and removal of misassemblies
-* Circular prokaryotic genome extraction as separate genome bins
-* Eukaryotic contig removal for reduced prokaryotic genome contamination
-* Differential coverage support for improved prokaryotic genome recovery
-* Iterative ensemble binning strategy for improved prokaryotic genome recovery
+* Circular microbial genome extraction as separate genome bins
+* Binning of prokaryotic and eukaryotic metagenome assembled genomes
+* Differential coverage support for improved microbial genome recovery
+* Iterative ensemble binning strategy for improved genome recovery
 * Recovered genome quality classification according to [MIMAG guidelines](https://www.nature.com/articles/nbt.3893)
 * Supplemental genome quality assessment, including microdiversity approximation and chimerism checks
 * Automated taxonomic classification at genome, contig and 16S rRNA levels
@@ -29,7 +29,7 @@ The mmlong2 pipeline is currently only available on Linux and was developed, tes
 ### Bioconda
 The recommended way of installing mmlong2 is by setting up a [Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html) environment through [Bioconda](https://bioconda.github.io/) (ETA 5 minutes):
 ```
-conda create -c conda-forge -c bioconda mmlong2 -n mmlong2
+conda install -c conda-forge -c bioconda mmlong2
 ```
 
 ### From source (Conda) 
@@ -77,32 +77,35 @@ A total of 32 MAGs (4 circular, 2 single-contig, 26 multi-contig) should be reco
 <br/><br/>
 ### Full usage
 ```
-MAIN INPUTS:
--np     --nanopore_reads        Path to Nanopore reads 
--pb     --pacbio_reads          Path to PacBio HiFi reads
+MAIN SETTINGS:
+-np     --nanopore_reads        Path to Nanopore reads (default: none)
+-pb     --pacbio_reads          Path to PacBio HiFi reads (default: none)
 -o      --output_dir            Output directory name (default: mmlong2)
 -p      --processes             Number of processes/multi-threading (default: 3)
--bin    --binning_mode          Run pipeline with a specified binning mode (e.g. fast default extended)
 
 OPTIONAL SETTINGS:
 -db     --install_databases     Install missing databases used by the workflow
 -dbd    --database_dir          Output directory for database installation
+-bin    --binning_mode          Run pipeline with a specified prokaryote binning mode (e.g. fast default extended)
 -cov    --coverage              CSV dataframe for differential coverage binning (e.g. NP/PB/IL,/path/to/reads.fastq)
--run    --run_until             Run pipeline until a specified stage completes (e.g. assembly curation filtering singletons coverage binning taxonomy annotation extraqc stats)
+-run    --run_until             Run pipeline until a specified stage completes (e.g. assembly curation filtering coverage singletons prokaryotes eukaryotes binning taxonomy annotation extraqc stats)
 -tmp    --temporary_dir         Directory for temporary files (default: $TMPDIR)
--fly    --use_metaflye          Use metaFlye for metagenomic assembly (default)
--dbg    --use_metamdbg          Use metaMDBG for metagenomic assembly
--myl    --use_myloasm           Use myloasm for metagenomic assembly 
--ca     --custom_assembly       Use a custom assembly
+-fly    --use_metaflye          Use metaFlye for metagenomic assembly (default: use myloasm)
+-dbg    --use_metamdbg          Use metaMDBG for metagenomic assembly (default: use myloasm)
+-myl    --use_myloasm           Use myloasm for metagenomic assembly
+-ca     --custom_assembly       Use a custom assembly (default: use myloasm)
 -cai    --custom_assembly_info  Optional assembly information file (metaFlye format) for custom assembly
 -med    --use_medaka            Use Medaka for polishing Nanopore assemblies (default: skip Medaka)
 -mm     --medaka_model          Medaka polishing model (default: r1041_e82_400bps_sup_v5.0.0)
 -scr    --skip_curation         Skip assembly curation and removal of misassemblies (default: run curation)
+-srn    --skip_rename           Skip renaming contigs to output name (default: rename contigs)
 -who    --use_whokaryote        Use Whokaryote for identifying eukaryotic contigs (default: use Tiara)
+-sef    --skip_eukfilt          Skip filtering of eukaryotic contigs (default: run eukaryote filter)
 -sem    --semibin_model         Binning model for SemiBin (default: global)
--mcl    --min_contig_len        Minimum assembly contig length for binning (default: 3000)
--mcc    --min_contig_cov        Minimum assembly contig coverage for binning (default: 0)
--mlb    --min_len_bin           Minimum genomic bin size (default: 250000)
+-mcl    --min_contig_len        Minimum contig length for binning (default: 3000 bp)
+-mpc    --min_prok_cov          Minimum contig coverage for prokaryote binning (default: 0)
+-mlp    --min_len_prok          Minimum prokaryotic bin size (default: 250000 bp)
+-lrb    --use_lorbin            Use LorBin over COMEBin for iterative binning (default: use COMEBin)
 -scl    --skip_cleanup          Skip cleanup of workflow intermediate files
 -rrna   --database_rrna         16S rRNA database to use 
 -gunc   --database_gunc         Gunc database to use
@@ -113,12 +116,21 @@ OPTIONAL SETTINGS:
 -h      --help                  Print help information
 -v      --version               Print workflow version number
 
+EUKARYOTE BINNING SETTINGS:
+-euk    --bin_eukaryote         Run eukaryotic bin recovery (default: skip eukaryote recovery)
+-spk    --skip_prokaryote       Skip prokaryotic bin recovery (default: run prokaryote recovery)
+-mec    --min_euk_cov           Minimum contig coverage for eukaryote binning (default: 0)
+-mle    --min_len_euk           Minimum eukaryotic bin size (default: 2000000 bp)
+-mce    --min_compl_euk         Minimum eukaryotic bin completeness by EukCC (default: 30%)
+-sme    --skip_metabat2_euk     Skip MetaBAT2 binner for eukaryote binning (default: run MetaBAT2)
+-sqe    --skip_quickbin_euk     Skip QuickBin binner for eukaryote binning (default: run QuickBin)
+-sve    --skip_vamb_euk         Skip VAMB binner for eukaryote binning (default: run VAMB)
+-sse    --skip_semibin2_euk     Skip SemiBin2 binner for eukaryote binning (default: run SemiBin2)
+-sre    --skip_remag_euk        Skip REMAG binner for eukaryote binning (default: run REMAG)
+
 ADVANCED SETTINGS:
--mmo    --myloasm_min_ovlp      Minimum overlap between reads used by myloasm assembler
--mmc    --myloasm_min_cov       Minimum contig coverage used by myloasm assembler
--xm     --extra_myloasm         Extra inputs for myloasm assembler
--fmo    --flye_min_ovlp         Minimum overlap between reads used by Flye assembler
--fmc    --flye_min_cov          Minimum initial contig coverage used by Flye assembler
+-xa     --extra_asm             Extra inputs for assembler (comma-separated)
+-xbp    --extra_bind_path       Extra bind paths for container (default: none)
 -re     --rerun-production      Rerun MAG production workflow
 -n      --dryrun                Print summary of jobs for the Snakemake workflow
 -t      --touch                 Touch Snakemake output files
@@ -148,7 +160,8 @@ The prepared dataframe can be provided to the workflow through the `-cov` option
 * `<output_name>_usage.tsv` - [dataframe](msc/mmlong2-dfs.md#column-names-for-output_name_usagetsv) for compute resource usage
 * `dependencies.csv`- list of dependencies used and their versions
 * `databases.csv`- list of paths to the databases used
-* `bins` - directory for metagenome assembled genomes
+* `bins_prok` - directory for prokaryotic metagenome assembled genomes
+* `bins_euk` - directory for eukaryotic metagenome assembled genomes
 * `bakta` - directory, containing genome annotation results from [bakta](https://github.com/oschwengers/bakta)
 
 ## Additional documentation
