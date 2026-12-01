@@ -32,7 +32,7 @@ OPTIONAL SETTINGS:
 -who	--use_whokaryote	Use Whokaryote for identifying eukaryotic contigs (default: use Tiara)
 -sef	--skip_eukfilt		Skip filtering of eukaryotic contigs (default: run eukaryote filter)
 -sem	--semibin_model		Binning model for SemiBin (default: $semibin_mod)
--mcl	--min_contig_len	Minimum assembly contig length for binning (default: $min_contig_len)
+-mcl	--min_contig_len	Minimum assembly contig length for binning (default: $min_contig_len bp)
 -mpc	--min_prok_cov		Minimum contig coverage for prokaryote binning (default: $min_prok_cov)
 -mlp	--min_len_prok		Minimum prokaryotic bin size (default: $min_prok_len bp)
 -lrb	--use_lorbin		Use LorBin over COMEBin for iterative binning (default: use COMEBin)
