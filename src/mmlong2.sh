@@ -274,6 +274,7 @@ snakemake $dryrun $touch --software-deployment-method conda $apptainer $conda_pr
 	min_prok_len=$min_prok_len min_euk_len=$min_euk_len semibin_mod=$semibin_mod lorbin_status=$lorbin_status skip_metabat2_euk=$skip_metabat2_euk skip_quickbin_euk=$skip_quickbin_euk skip_vamb_euk=$skip_vamb_euk skip_semibin2_euk=$skip_semibin2_euk skip_remag_euk=$skip_remag_euk cleanup_status=$cleanup_status apptainer_status=$apptainer_status env_1=$env_1 env_2=$env_2 env_3=$env_3 env_4=$env_4 env_5=$env_5 env_6=$env_6 env_7=$env_7 env_8=$env_8 env_9=$env_9 env_10=$env_10 $extra1 2> >(stdbuf -oL grep -Ev "here-document|While bind mounting|underlay of" >&2); fi
 
 # Database checks
+if [ -z "$dryrun" ] && [ ! "$rule2" == "OFF" ]; then
 if [ ! -f $db_rrna_prok ]; then printf "ERROR: Provided prokaryotic rRNA database not found at $db_rrna_prok \nDatabase can be installed by running the workflow with --install_databases option\n" && exit 1; fi
 if [ ! -f $db_rrna_euk ]; then printf "ERROR: Provided eukaryotic rRNA database not found at $db_rrna_euk \nDatabase can be installed by running the workflow with --install_databases option\n" && exit 1; fi
 if [ ! -f $db_gunc ]; then printf "ERROR: Provided GUNC database not found at $db_gunc \nDatabase can be installed by running the workflow with --install_databases option\n" && exit 1; fi
@@ -281,6 +282,7 @@ if [ ! -d $db_metabuli ]; then printf "ERROR: Provided Metabuli database not fou
 if [ ! -d $db_gtdb ]; then printf "ERROR: Provided GTDB database not found at $db_gtdb \nDatabase can be installed by running the workflow with --install_databases option\n" && exit 1; fi
 if [ ! -d $db_bakta ]; then printf "ERROR: Provided Bakta database not found at $db_bakta \nDatabase can be installed by running the workflow with --install_databases option\n" && exit 1; fi
 if [ ! -d $db_busco ]; then printf "ERROR: Provided Busco database not found at $db_busco \nDatabase can be installed by running the workflow with --install_databases option\n" && exit 1; fi
+fi
 
 # MAG recovery check
 mags_type="FALSE"
