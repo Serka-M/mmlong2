@@ -13,6 +13,7 @@ config2=$script/config/mmlong2-proc.yaml
 snakefile2=$script/mmlong2-proc.smk
 sing2=$script/sing-mmlong2-proc
 help=$script/help.txt
+usage_text=$(eval "echo \"$(<"$help")\"")
 sing_bind=$(grep sing_bind $config1 | cut -d" " -f2 | tr -d '\r')
 version=$(grep version $config2 | cut -d" " -f2 | tr -d '\r')
 zenodo_id=$(grep zenodo_id $config2 | cut -d" " -f2 | tr -d '\r')
@@ -170,13 +171,11 @@ if [ "$db_install" == "TRUE" ]; then source mmlong2-db; fi
 # Basic checks
 if [[ ! " ${stages[@]} " =~ " ${stage} " ]]; then echo "ERROR: provided input for early stoppage not recognized" && exit 1; fi
 if [[ ! " ${binmodes[@]} " =~ " ${binmode} " ]]; then echo "ERROR: provided setting for binning mode not recognized" && exit 1; fi
-if [ $fastq == "none" ]; then printf -- "$usage_text" && echo "ERROR: Sequencing reads not provided" && exit 1; fi
-if [ ! -f $fastq ]; then printf -- "$usage_text" && echo "ERROR: Provided sequencing read file not found" && exit 1; fi
-if [ ! $cov == "none" ] && [ ! -f $cov ]; then printf -- "$usage_text" && echo "ERROR: Provided dataframe for differential coverage binning not found" && exit 1; fi
-if [ $assembler == "custom" ]; then if [ ! -f $custom_assembly ]; then printf -- "$usage_text" && echo "ERROR: Provided custom assembly not found" && exit 1; fi; fi
-if [ ! $assembly_info == "FALSE" ]; then if [ ! -f $assembly_info ]; then printf -- "$usage_text" && echo "ERROR: Provided custom assembly information file not found" && exit 1; fi; fi 
-bytes_left="$(df --output=avail -B 1 "$(pwd)" | tail -n 1)" && gigabytes_left=$(($bytes_left/1024**3))
-if [ $gigabytes_left -lt 100 ]; then  echo "ERROR: Less than 100 GB of free space left in working directory" && exit 1; else echo "$gigabytes_left GB of free space available in working directory"; fi
+if [ $fastq == "none" ]; then echo "$usage_text" && echo "ERROR: Sequencing reads not provided" && exit 1; fi
+if [ ! -f $fastq ]; then echo "$usage_text" && echo "ERROR: Provided sequencing read file not found" && exit 1; fi
+if [ ! $cov == "none" ] && [ ! -f $cov ]; then echo "$usage_text" && echo "ERROR: Provided dataframe for differential coverage binning not found" && exit 1; fi
+if [ $assembler == "custom" ]; then if [ ! -f $custom_assembly ]; then echo "$usage_text" && echo "ERROR: Provided custom assembly not found" && exit 1; fi; fi
+if [ ! $assembly_info == "FALSE" ]; then if [ ! -f $assembly_info ]; then echo "$usage_text" && echo "ERROR: Provided custom assembly information file not found" && exit 1; fi; fi 
 if ! command -v conda &> /dev/null; then echo "ERROR: Dependency (((conda))) could not be found" && exit 1; fi
 if ! command -v snakemake &> /dev/null; then echo "ERROR: Dependency (((snakemake))) could not be found" && exit 1; fi
 if ! command -v singularity &> /dev/null; then echo "ERROR: Dependency (((singularity))) could not be found" && exit 1; fi

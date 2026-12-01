@@ -33,7 +33,7 @@ conda install -c conda-forge -c bioconda mmlong2
 ```
 
 ### From source (Conda) 
-Alternatively, a local Conda environment with the latest workflow code can also be created by using the following code (ETA 5 minutes):
+Alternatively, a local Conda environment with the latest workflow code can also be created by using the following code:
 ```
 conda create --prefix mmlong2 -c conda-forge -c bioconda snakemake=9.12.0 singularity=3.8.6 ncbi-amrfinderplus=4.2.7 zenodo_get pv pigz tar rsync yq -y
 conda activate ./mmlong2 || source activate ./mmlong2
@@ -45,7 +45,7 @@ mmlong2 -h
 ```
 
 ### Databases and bioinformatics software
-Bioinformatic tools and other software dependencies will be automatically installed when running the workflow for the first time (ETA 25 minutes).
+Bioinformatic tools and other software dependencies will be automatically installed when running the workflow for the first time.
 By default, a pre-built [Singularity](https://docs.sylabs.io/guides/latest/user-guide/) container will be downloaded and set up, although pre-defined Conda environments can also be used by running the workflow with the `--conda_envs_only` setting.
 <br/><br/>
 To acquire genome taxonomy, annotation and extra QC results, databases are necessary and can be automatically installed by running the following command:
@@ -66,7 +66,7 @@ For the first run, please launch only one instance of mmlong2, as to not interfe
 
 After the installation is confirmed, a test workflow run for prokaryotic and eukaryotic genome recovery is recommended:
 ```
-mmlong2 -np mmlong2_np_prok_euk.fastq.gz -o testrun -p 32 -euk -run binning
+mmlong2 -np mmlong2_np_prok_euk.fastq.gz -o testrun -p 32 -euk
 ```
 
 ### Full usage
