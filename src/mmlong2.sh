@@ -13,7 +13,6 @@ config2=$script/config/mmlong2-proc.yaml
 snakefile2=$script/mmlong2-proc.smk
 sing2=$script/sing-mmlong2-proc
 help=$script/help.txt
-usage_text=$(eval "echo \"$(<"$help")\"")
 sing_bind=$(grep sing_bind $config1 | cut -d" " -f2 | tr -d '\r')
 version=$(grep version $config2 | cut -d" " -f2 | tr -d '\r')
 zenodo_id=$(grep zenodo_id $config2 | cut -d" " -f2 | tr -d '\r')
@@ -97,6 +96,7 @@ extra1=""
 extra2=""
 apptainer="apptainer"
 tmp=$TMPDIR
+usage_text=$(eval "echo \"$(<"$help")\"")
 
 # Assign inputs
 while test $# -gt 0; do
