@@ -2,7 +2,7 @@
 <img align="center" width="250" height="250" src="msc/mmlong2-logo.png" alt="logo" style="zoom:100%;" />
 </p>
 
-Genome-centric long-read metagenomics workflow for automated recovery and analysis of prokaryotic genomes with Nanopore or PacBio HiFi sequencing data.
+Genome-centric long-read metagenomics workflow for automated recovery and analysis of prokaryotic and eukaryotic genomes with Nanopore or PacBio HiFi sequencing data.
 The mmlong2 workflow is a continuation of [mmlong](https://github.com/SorenKarst/mmlong).
 <br/>
 
@@ -48,16 +48,16 @@ mmlong2 -h
 Bioinformatic tools and other software dependencies will be automatically installed when running the workflow for the first time (ETA 25 minutes).
 By default, a pre-built [Singularity](https://docs.sylabs.io/guides/latest/user-guide/) container will be downloaded and set up, although pre-defined Conda environments can also be used by running the workflow with the `--conda_envs_only` setting.
 <br/><br/>
-To acquire prokaryotic genome taxonomy and annotation results, databases are necessary and can be automatically installed by running the following command:
+To acquire genome taxonomy, annotation and extra QC results, databases are necessary and can be automatically installed by running the following command:
 ```
 mmlong2 --install_databases
 ```
 If some of the databases are already installed, they can also be re-used by the workflow without downloading (e.g. `--database_gtdb` option). Alternatively, a guide for [manual](msc/mmlong2-db.md) database installation is also provided.
-<br/>
+<br/><br/>
 
 ## Running mmlong2
 ### Quick start
-After setting up the virtual environment, it is highly recommended to first perform an initial dry run with a test dataset to ensure that the required software dependencies are correctly installed:
+After setting up the virtual environment and installing the [databases](#databases-and-bioinformatics-software), it is highly recommended to first perform an initial dry run with a test dataset to ensure that the required software dependencies are correctly installed:
 ```
 zenodo_get -r 24127832 -v 3
 mmlong2 -np mmlong2_np_prok_euk.fastq.gz -n
@@ -68,12 +68,6 @@ After the installation is confirmed, a test workflow run for prokaryotic and euk
 ```
 mmlong2 -np mmlong2_np_prok_euk.fastq.gz -o testrun -p 32 -euk -run binning
 ```
-
-Once the [databases](#databases-and-bioinformatics-software) are installed, the same command without `-run binning` continues the test run with genome analysis (taxonomy, annotation and extra QC):
-```
-mmlong2 -np mmlong2_np_prok_euk.fastq.gz -o testrun -p 32 -euk
-```
-<br/>
 
 ### Full usage
 ```
