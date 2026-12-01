@@ -16,8 +16,8 @@ The mmlong2 workflow is a continuation of [mmlong](https://github.com/SorenKarst
 * Differential coverage support for improved microbial genome recovery
 * Iterative ensemble binning strategy for improved genome recovery
 * Recovered genome quality classification according to [MIMAG guidelines](https://www.nature.com/articles/nbt.3893)
-* Supplemental genome quality assessment, including microdiversity approximation and chimerism checks
-* Automated taxonomic classification at genome, contig and 16S rRNA levels
+* Supplemental genome quality assessment, including microdiversity approximation, chimerism checks and eukaryotic genome completeness
+* Automated taxonomic classification at genome, contig and rRNA gene (16S and 18S) levels
 * Generation of analysis-ready [dataframes](msc/mmlong2-dfs.md) at genome and contig levels
 
 ### Schematic overview of workflow example
@@ -35,12 +35,13 @@ conda install -c conda-forge -c bioconda mmlong2
 ### From source (Conda) 
 Alternatively, a local Conda environment with the latest workflow code can also be created by using the following code (ETA 5 minutes):
 ```
-conda create --prefix mmlong2 -c conda-forge -c bioconda snakemake=9.12.0 singularity=3.8.6 zenodo_get=1.6.1 pv=1.6.6 pigz=2.8 tar=1.35 rsync=3.4.1 yq=3.4.3 ncbi-amrfinderplus=4.0.23 -y
+conda create --prefix mmlong2 -c conda-forge -c bioconda snakemake=9.12.0 singularity=3.8.6 ncbi-amrfinderplus=4.2.7 zenodo_get pv pigz tar rsync yq -y
 conda activate ./mmlong2 || source activate ./mmlong2
-git clone https://github.com/Serka-M/mmlong2 mmlong2/repo
-cp -r mmlong2/repo/src/* mmlong2/bin
-chmod +x mmlong2/bin/mmlong2
-mmlong2 -h 
+git clone https://github.com/Serka-M/mmlong2/ $CONDA_PREFIX/lib/mmlong2
+ln -s $CONDA_PREFIX/lib/mmlong2/src/mmlong2.sh $CONDA_PREFIX/bin/mmlong2
+ln -s $CONDA_PREFIX/lib/mmlong2/src/mmlong2-db.sh $CONDA_PREFIX/bin/mmlong2-db
+chmod +x $CONDA_PREFIX/bin/mmlong2 $CONDA_PREFIX/bin/mmlong2-db
+mmlong2 -h
 ```
 
 ### Databases and bioinformatics software
@@ -52,29 +53,28 @@ To acquire prokaryotic genome taxonomy and annotation results, databases are nec
 mmlong2 --install_databases
 ```
 If some of the databases are already installed, they can also be re-used by the workflow without downloading (e.g. `--database_gtdb` option). Alternatively, a guide for [manual](msc/mmlong2-db.md) database installation is also provided.
-<br/><br/>
+<br/>
 
 ## Running mmlong2
-### Usage examples
-When running mmlong2 for the first time, it is highly recommended to first perform a testrun with a small Nanopore or PacBio read dataset. Such example datasets are available at [Zenodo](https://zenodo.org/records/12168493). When the mmlong2 environment is active, these can be downloaded by running:
+### Quick start
+After setting up the virtual environment, it is highly recommended to first perform an initial dry run with a test dataset to ensure that the required software dependencies are correctly installed:
 ```
-zenodo_get -r 12168493
+zenodo_get -r 24127832 -v 3
+mmlong2 -np mmlong2_np_prok_euk.fastq.gz -n
 ```
-For the initial run of the pipeline, please launch only one instance of mmlong2, as to not interfere with the automated dependency installation (ETA 25 minutes).
-<br/><br/><br/>
-To test the workflow in Nanopore mode with the [myloasm](https://www.biorxiv.org/content/10.1101/2025.09.05.674543v1) assembler up until the genome binning completes (ETA 35 minutes, 20 Gb peak RAM):
+For the first run, please launch only one instance of mmlong2, as to not interfere with the automated dependency installation.
+
+After the installation is confirmed, a test workflow run for prokaryotic and eukaryotic genome recovery is recommended:
 ```
-mmlong2 -np mmlong2_np.fastq.gz -o mmlong2_testrun_np -p 60 -run binning -myl
+mmlong2 -np mmlong2_np_prok_euk.fastq.gz -o testrun -p 32 -euk -run binning
 ```
-Once the run successfully finishes, a directory `mmlong2_testrun_np` can be expected in the current working directory. Inside, a `results` directory with the main pipeline output (described [here](https://github.com/Serka-M/mmlong2?tab=readme-ov-file#overview-of-main-output-results-directory)) can be found.
-Users can expect 23 MAGs to be recovered (1 circular, 2 single-contig, 20 multi-contig).
-<br/><br/><br/>
-To test the workflow in PacBio HiFi mode using [metaMDBG](https://www.nature.com/articles/s41587-023-01983-6) as the assembler and perform genome recovery and analysis (ETA 2 hours, 120 Gb peak RAM):
+
+Once the [databases](#databases-and-bioinformatics-software) are installed, the same command without `-run binning` continues the test run with genome analysis (taxonomy, annotation and extra QC):
 ```
-mmlong2 -pb mmlong2_pb.fastq.gz -o mmlong2_testrun_pb -p 60 -dbg
+mmlong2 -np mmlong2_np_prok_euk.fastq.gz -o testrun -p 32 -euk
 ```
-A total of 32 MAGs (4 circular, 2 single-contig, 26 multi-contig) should be recovered.
-<br/><br/>
+<br/>
+
 ### Full usage
 ```
 MAIN SETTINGS:
@@ -84,12 +84,12 @@ MAIN SETTINGS:
 -p      --processes             Number of processes/multi-threading (default: 3)
 
 OPTIONAL SETTINGS:
--db     --install_databases     Install missing databases used by the workflow
--dbd    --database_dir          Output directory for database installation
 -bin    --binning_mode          Run pipeline with a specified prokaryote binning mode (e.g. fast default extended)
+-db     --install_databases     Install missing databases used by the workflow
+-dbd    --database_dir          Output directory for database installation (default: current directory)
 -cov    --coverage              CSV dataframe for differential coverage binning (e.g. NP/PB/IL,/path/to/reads.fastq)
--run    --run_until             Run pipeline until a specified stage completes (e.g. assembly curation filtering coverage singletons prokaryotes eukaryotes binning taxonomy annotation extraqc stats)
--tmp    --temporary_dir         Directory for temporary files (default: $TMPDIR)
+-run    --run_until             Run pipeline until a specified stage completes
+-tmp    --temporary_dir         Directory for temporary files
 -fly    --use_metaflye          Use metaFlye for metagenomic assembly (default: use myloasm)
 -dbg    --use_metamdbg          Use metaMDBG for metagenomic assembly (default: use myloasm)
 -myl    --use_myloasm           Use myloasm for metagenomic assembly
@@ -107,11 +107,13 @@ OPTIONAL SETTINGS:
 -mlp    --min_len_prok          Minimum prokaryotic bin size (default: 250000 bp)
 -lrb    --use_lorbin            Use LorBin over COMEBin for iterative binning (default: use COMEBin)
 -scl    --skip_cleanup          Skip cleanup of workflow intermediate files
--rrna   --database_rrna         16S rRNA database to use 
--gunc   --database_gunc         Gunc database to use
+-drp    --database_rrna_prok    Prokaryotic rRNA database to use
+-dre    --database_rrna_euk     Eukaryotic rRNA database to use
+-gunc   --database_gunc         GUNC database to use
 -bkt    --database_bakta        Bakta database to use
--mtb    --database_metabuli     Metabuli database to use 
--gtdb   --database_gtdb         GTDB-tk database to use
+-bsc    --database_busco        BUSCO database to use
+-mtb    --database_metabuli     Metabuli database to use
+-gtdb   --database_gtdb         GTDB-Tk database to use
 -env    --conda_envs_only       Use conda environments instead of container (default: use container)
 -h      --help                  Print help information
 -v      --version               Print workflow version number
@@ -129,16 +131,16 @@ EUKARYOTE BINNING SETTINGS:
 -sre    --skip_remag_euk        Skip REMAG binner for eukaryote binning (default: run REMAG)
 
 ADVANCED SETTINGS:
--xa     --extra_asm             Extra inputs for assembler (comma-separated)
--xbp    --extra_bind_path       Extra bind paths for container (default: none)
--re     --rerun-production      Rerun MAG production workflow
+-re     --rerun-recovery        Rerun MAG recovery workflow
 -n      --dryrun                Print summary of jobs for the Snakemake workflow
 -t      --touch                 Touch Snakemake output files
--r1     --rule1                 Run specified Snakemake rule for the MAG production part of the workflow
--r2     --rule2                 Run specified Snakemake rule for the MAG processing part of the workflow
--x1     --extra_inputs1         Extra inputs for the MAG production part of the Snakemake workflow
--x2     --extra_inputs2         Extra inputs for the MAG processing part of the Snakemake workflow
--xb     --extra_bakta           Extra inputs for MAG annotation with Bakta 
+-r1     --rule1                 Run specified Snakemake rule for the MAG recovery part of the workflow
+-r2     --rule2                 Run specified Snakemake rule for the MAG analysis part of the workflow
+-x1     --extra_inputs1         Extra inputs for the MAG recovery part of the Snakemake workflow
+-x2     --extra_inputs2         Extra inputs for the MAG analysis part of the Snakemake workflow
+-xa     --extra_asm             Extra inputs for assembler (comma-separated)
+-xb     --extra_bakta           Extra inputs for MAG annotation with Bakta
+-xbp    --extra_bind_path       Extra bind paths for container (default: none)
 ```
 
 ### Using differential coverage binning
