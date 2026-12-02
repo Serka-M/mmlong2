@@ -265,7 +265,7 @@ rule Taxonomy_aggregate:
 
         if (type != "euk") {{
             gtdb <- read.delim("{input.gtdb_prok}", sep="\t", header=T)
-            gtdb <- gtdb[,c(1,2,8,11,12,17,19,20)]
+            gtdb <- gtdb[,c(1,2,3,6,7,17,19,20)]
             colnames(gtdb) <- c("bin","gtdb_tax","gtdb_ref","gtdb_ani","gtdb_af","gtdb_msa","gtdb_red","gtdb_warning") 
         
             bins_prok <- merge(gtdb, rrna_bins, by="bin", all=TRUE)
