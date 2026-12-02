@@ -44,5 +44,7 @@
 * [Cramino](https://github.com/wdecoster/cramino)
 * [Nanoq](https://github.com/esteinig/nanoq)
 * [yq](https://github.com/kislyuk/yq)
+* [pv](https://www.ivarch.com/programs/pv.shtml)
+* [zenodo_get](https://github.com/dvolgyes/zenodo_get)
 
 [//]: # (Written by Mantas Sereika)
