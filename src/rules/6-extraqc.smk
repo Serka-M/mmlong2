@@ -21,6 +21,7 @@ rule ExtraQC_gunc:
         if [ ! -d "{loc}/{sample}/tmp/extra_qc/tmp" ]; then mkdir {loc}/{sample}/tmp/extra_qc/tmp; fi
         if [ -d "{loc}/{sample}/tmp/extra_qc/gunc" ]; then rm -r {loc}/{sample}/tmp/extra_qc/gunc; fi
 
+        mkdir {loc}/{sample}/tmp/extra_qc/gunc
         gunc run --db_file {params.db} --input_dir {loc}/{sample}/results/bins_prok --out_dir {loc}/{sample}/tmp/extra_qc/gunc --threads {threads} --temp_dir {loc}/{sample}/tmp/extra_qc/tmp --verbose
         mv {loc}/{sample}/tmp/extra_qc/gunc/*.tsv {output.raw}
         cut -f1,8,12,13 {output.raw} > {output.trunc}
