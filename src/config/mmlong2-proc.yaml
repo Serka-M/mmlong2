@@ -13,7 +13,7 @@ dl_rrna_prok: https://zenodo.org/records/17174373/files/greengenes2_2024.09.udb.
 dl_rrna_euk: https://zenodo.org/records/22139170/files/eukaryome2_ssu.udb.gz
 dl_gunc: https://zenodo.org/records/19631883/files/gunc_db_progenomes3.dmnd.gz
 dl_metabuli: https://opendata.mmseqs.org/metabuli/refseq_standard.tar.gz
-dl_bakta: https://zenodo.org/records/14916843/files/db.tar.xz
+dl_bakta: https://zenodo.org/records/14916843/files/db-light.tar.xz
 dl_gtdb: https://data.ace.uq.edu.au/public/gtdb/data/releases/release232/232.0/auxillary_files/gtdbtk_package/full_package/gtdbtk_r232_data.tar.gz
 dl_busco: https://busco-data.ezlab.org/v6/data/
 db_rrna_prok: /path/to/greengenes2-2024.09.udb
