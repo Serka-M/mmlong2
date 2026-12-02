@@ -142,7 +142,7 @@ rule Summary_usage:
     threads: proc
     shell:
         """
-        head -n1 {loc}/{sample}/tmp/logs/summary_mmlong2-lite.tsv > {output}.tmp
+        head -n1 "$(ls {loc}/{sample}/tmp/logs/usage_*.tsv | head -n1)" | sed 's/^/stage\tstep\t/' > {output}.tmp
         for log in {loc}/{sample}/tmp/logs/usage_*.tsv; do
             name=$(basename $log)
             IFS=_ read _ stage step <<< "${{name%.tsv}}"
