@@ -72,14 +72,14 @@ else
 	echo "WARNING: directory for Metabuli database found. Installation will be skipped."
 fi
 
-# Bakta database (default: v6 full)
+# Bakta database (default: v6 light)
 if [ ! -d $db_bakta ]
 then
 	echo "Downloading and installing Bakta database..."
 	wget -O bakta.tar.xz $dl_bakta
 	echo "Extracting..."
 	pv bakta.tar.xz | tar -xJf - -C .
-	mv db db_bakta
+	mv db-light db_bakta
 	amrfinder_update --force_update --database db_bakta/amrfinderplus-db
 	yq -y -i ".db_bakta = \"${db_dir}/mmlong2_db_v${version}/db_bakta\"" $config2
 	rm bakta.tar.xz
