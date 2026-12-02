@@ -149,16 +149,18 @@ The prepared dataframe can be provided to the workflow through the `-cov` option
 
 ### Overview of main output (results directory)
 * `<output_name>_assembly.fasta` - metagenome assembly file
-* `<output_name>_16S.fa` - 16S rRNA gene sequences, recovered from the assembly
-* `<output_name>_bins.tsv` - per-bin results [dataframe](msc/mmlong2-dfs.md#column-names-for-output_name_binstsv)
+* `<output_name>_rrna_prok.fa` - 16S rRNA gene sequences, recovered from the assembly
+* `<output_name>_rrna_euk.fa` - 18S rRNA gene sequences, recovered from the assembly
+* `<output_name>_bins_prok.tsv` - per-bin results [dataframe](msc/mmlong2-dfs.md#column-names-for-output_name_bins_proktsv) for prokaryotic genomes
+* `<output_name>_bins_euk.tsv` - per-bin results [dataframe](msc/mmlong2-dfs.md#column-names-for-output_name_bins_euktsv) for eukaryotic genomes (only with `--bin_eukaryote`)
 * `<output_name>_contigs.tsv` - per-contig results [dataframe](msc/mmlong2-dfs.md#column-names-for-output_name_contigstsv)
 * `<output_name>_general.tsv` - workflow result summary as a single row [dataframe](msc/mmlong2-dfs.md#column-names-for-output_name_generaltsv)
 * `<output_name>_usage.tsv` - [dataframe](msc/mmlong2-dfs.md#column-names-for-output_name_usagetsv) for compute resource usage
-* `dependencies.csv`- list of dependencies used and their versions
-* `databases.csv`- list of paths to the databases used
+* `dependencies.csv` - list of dependencies used and their versions
+* `databases.csv` - list of paths to the databases used
 * `bins_prok` - directory for prokaryotic metagenome assembled genomes
-* `bins_euk` - directory for eukaryotic metagenome assembled genomes
-* `bakta` - directory, containing genome annotation results from [bakta](https://github.com/oschwengers/bakta)
+* `bins_euk` - directory for eukaryotic metagenome assembled genomes (only with `--bin_eukaryote`)
+* `bakta` - directory, containing prokaryotic genome annotation results from [Bakta](https://github.com/oschwengers/bakta)
 
 ## Additional documentation
 * [Frequently asked questions](msc/mmlong2-faq.md)
