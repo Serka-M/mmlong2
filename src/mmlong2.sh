@@ -295,6 +295,7 @@ else mags_type="FALSE"; fi
 if [ ! $rule2 == "OFF" ] && [ ! $mags_type == "FALSE" ]; then
 echo "Starting Snakemake workflow (MAG analysis) for $sample with $mode reads and $proc multi-threading instances..."
 singularity_binds="-B $(pwd) -B $TMPDIR -B $(dirname $fastq) -B $loc -B $(dirname $db_rrna_prok) -B $(dirname $db_rrna_euk) -B $(dirname $db_gunc) -B $db_bakta -B $db_busco -B $db_gtdb -B $db_metabuli"
+if [ ! "$sing_bind" == "none" ]; then singularity_binds=$(echo "$singularity_binds -B $sing_bind"); fi
 snakemake $dryrun $touch --software-deployment-method conda $apptainer $conda_prefix --apptainer-args "$singularity_binds" --cores $proc --resources usage=100 --rerun-incomplete --nolock -s $snakefile2 --configfile $config2 -R $rule2 --until $rule2 \
 	--config sing=$sing2 sample=$sample loc=$loc fastq=$fastq proc=$proc mode=$mode binmode=$binmode cleanup_status=$cleanup_status apptainer_status=$apptainer_status mags_type=$mags_type bakta_plot=$bakta_plot bakta_extra=$bakta_extra \
 	db_rrna_prok=$db_rrna_prok db_rrna_euk=$db_rrna_euk db_gunc=$db_gunc db_bakta=$db_bakta db_metabuli=$db_metabuli db_gtdb=$db_gtdb db_busco=$db_busco env_11=$env_11 env_12=$env_12 env_13=$env_13 env_14=$env_14 env_15=$env_15 $extra2 2> >(stdbuf -oL grep -Ev "here-document|While bind mounting|underlay of" >&2)
