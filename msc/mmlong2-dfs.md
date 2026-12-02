@@ -14,7 +14,7 @@
 | reads_mean_q | Mean read Phred quality score, reported by Nanoq |
 | reads_median_q | Median read Phred quality score, reported by Nanoq |
 | contigs_n | Number of assembled contigs, reported by Nanoq |
-| contigs_yield_bp |  Metagenome assembly size, reported by Nanoq |
+| contigs_yield_bp | Metagenome assembly size, reported by Nanoq |
 | contigs_n50_bp | Contig length N50 value, reported by Nanoq |
 | contigs_len_max_bp | Length of the longest contig, reported by Nanoq |
 | contigs_len_min_bp | Length of the shortest contig, reported by Nanoq |
@@ -34,7 +34,7 @@
 | bin_cov_median | Median genome bin coverage |
 | yield_assembled | Percentage of sequenced data assembled into contigs |
 | yield_binned | Percentage of sequenced data that was binned |
-| assembly_binned | Percent of assembly size that was binned |
+| assembly_binned | Percentage of assembly size that was binned |
 | wf_name | Workflow output name |
 | wf_read_mode | Workflow long-read mode |
 | wf_bin_mode | Workflow binning mode |
@@ -49,19 +49,19 @@
 | --- | --- |
 | contig | Contig identifier |
 | len_bp | Contig length |
-| cov | Contig coverage, reported by the assembler |
-| status_circular | Contig circularity status, reported by the assembler |
+| cov | Contig mean coverage for the main read dataset, based on read mapping |
+| status_circular | Contig circularity status (Y or N), reported by the assembler |
 | bin | Identifier for genome bin that contains the contig |
 | rrna_prok_tax | Contig taxonomy, based on 16S rRNA classification to the prokaryotic rRNA reference database |
 | rrna_prok_tophit | Percent identity of the top hit in the prokaryotic rRNA reference database, reported by Usearch |
 | rrna_prok_alnlen | Alignment length (bp) of the top hit in the prokaryotic rRNA reference database, reported by Usearch |
-| rrna_prok_note | Note for the prokaryotic rRNA classification (e.g. `Low rRNA identity.`, `Low rRNA alignment length.`) |
-| rrna_euk_tax | Contig taxonomy, based on rRNA classification to the eukaryotic rRNA reference database |
+| rrna_prok_note | Note for the prokaryotic rRNA classification (e.g. `Discordant multi-rRNA taxonomy.`, `Low rRNA identity.`, `Low rRNA alignment length.`) |
+| rrna_euk_tax | Contig taxonomy, based on 18S rRNA classification to the eukaryotic rRNA reference database |
 | rrna_euk_tophit | Percent identity of the top hit in the eukaryotic rRNA reference database, reported by Usearch |
 | rrna_euk_alnlen | Alignment length (bp) of the top hit in the eukaryotic rRNA reference database, reported by Usearch |
-| rrna_euk_note | Note for the eukaryotic rRNA classification (e.g. `Low rRNA identity.`, `Low rRNA alignment length.`) |
+| rrna_euk_note | Note for the eukaryotic rRNA classification (e.g. `Discordant multi-rRNA taxonomy.`, `Low rRNA identity.`, `Low rRNA alignment length.`) |
 | metabuli_tax | Contig taxonomy, reported by Metabuli |
-| gc | Contig guanine-cytosine content (%) |
+| gc | Contig guanine-cytosine content (%), reported by SeqKit |
 | var_n | Number of detected nucleotide variants, reported by Longshot |
 | var_perc | Percentage of contig with nucleotide variants |
 | wf_name | Workflow output name |
@@ -94,21 +94,21 @@
 | n_per_100kb | Rate of Ns in a genome bin per 100 kbp, reported by Quast |
 | cov | Genome bin mean coverage for the main read dataset, reported by CoverM |
 | r_abund | Genome bin relative abundance (%) for the main read dataset, reported by CoverM |
-| cov_note | Note on genome bin coverage |
+| cov_note | Note on genome bin coverage (e.g. `Substantial contig coverage variation.`, `Discordant contig and bin coverage estimates.`) |
 | bakta_cds_all | Number of protein coding genes, reported by Bakta |
 | bakta_cds_hyp | Number of hypothetical protein coding genes, reported by Bakta |
-| bakta_cds_dens | Genome coding density (%), reported by Bakta |
-| bakta_trna_all | Number of all tRNA genes genes, reported by Bakta |
-| bakta_trna_uniq | Number of unique tRNA genes genes, reported by Bakta  |
-| bakta_16s | Number of 16S rRNA genes genes, reported by Bakta |
-| bakta_23s | Number of 23S rRNA genes genes, reported by Bakta |
-| bakta_5s | Number of 5S rRNA genes genes, reported by Bakta |
-| barrnap_16s | Number of 16S rRNA genes genes, reported by Barrnap |
-| barrnap_23s | Number of 23S rRNA genes genes, reported by Barrnap |
-| barrnap_5s | Number of 5S rRNA genes genes, reported by Barrnap |
-| custom_trna_uniq | Number of unique tRNA genes genes, reported by tRNAscan-SE |
-| bin_status | Genome bin quality ranking according to [MIMAG standards](https://www.nature.com/articles/nbt.3893) |
-| cbin_status | Genome bin circularity status |
+| bakta_cds_dens | Genome coding density (fraction), reported by Bakta |
+| bakta_trna_all | Number of all tRNA genes, reported by Bakta |
+| bakta_trna_uniq | Number of unique tRNA genes, reported by Bakta |
+| bakta_16s | Number of 16S rRNA genes, reported by Bakta |
+| bakta_23s | Number of 23S rRNA genes, reported by Bakta |
+| bakta_5s | Number of 5S rRNA genes, reported by Bakta |
+| barrnap_16s | Number of 16S rRNA genes, reported by Barrnap |
+| barrnap_23s | Number of 23S rRNA genes, reported by Barrnap |
+| barrnap_5s | Number of 5S rRNA genes, reported by Barrnap |
+| custom_trna_uniq | Number of unique tRNA genes, reported by tRNAscan-SE |
+| bin_status | Genome bin quality ranking (HQ, MQ, LQ or Contaminated) according to [MIMAG standards](https://www.nature.com/articles/nbt.3893) |
+| cbin_status | Genome bin circularity status (Y or N) |
 | gunc_css | [Clade separation score](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-021-02393-0), reported by GUNC |
 | gunc_rrs | [Reference representation score](https://grp-bork.embl-community.io/gunc/output.html#output-columns), reported by GUNC |
 | gunc_pass | Chimerism test status, reported by GUNC |
@@ -124,7 +124,7 @@
 | rrna_prok_tax | Genome bin taxonomy, based on 16S rRNA classification to the prokaryotic rRNA reference database |
 | rrna_prok_tophit | Percent identity of the top hit in the prokaryotic rRNA reference database, reported by Usearch |
 | rrna_prok_alnlen | Alignment length (bp) of the top hit in the prokaryotic rRNA reference database, reported by Usearch |
-| rrna_prok_note | Note for the prokaryotic rRNA classification (e.g. `Discordant multi-rRNA taxonomy.`) |
+| rrna_prok_note | Note for the prokaryotic rRNA classification (e.g. `Discordant multi-rRNA taxonomy.`, `Low rRNA identity.`, `Low rRNA alignment length.`) |
 | wf_name | Workflow output name |
 | wf_read_mode | Workflow long-read mode |
 | wf_bin_mode | Workflow binning mode |
@@ -153,18 +153,23 @@
 | n_per_100kb | Rate of Ns in a genome bin per 100 kbp, reported by Quast |
 | cov | Genome bin mean coverage for the main read dataset, reported by CoverM |
 | r_abund | Genome bin relative abundance (%) for the main read dataset, reported by CoverM |
-| cov_note | Note on genome bin coverage |
+| cov_note | Note on genome bin coverage (e.g. `Substantial contig coverage variation.`, `Discordant contig and bin coverage estimates.`) |
 | busco_complete | Percentage of complete BUSCO markers, reported by BUSCO |
 | busco_single | Percentage of complete and single-copy BUSCO markers, reported by BUSCO |
 | busco_multi | Percentage of complete and duplicated BUSCO markers, reported by BUSCO |
 | busco_fragmented | Percentage of fragmented BUSCO markers, reported by BUSCO |
 | busco_n | Total number of BUSCO markers searched, reported by BUSCO |
 | var_n | Number of detected nucleotide variants, reported by Longshot |
-| bin_status | Genome bin quality ranking |
-| rrna_euk_tax | Genome bin taxonomy, based on rRNA classification to the eukaryotic rRNA reference database |
+| var_perc | Percentage of genome bin with nucleotide variants |
+| barrnap_18s | Number of 18S rRNA genes, reported by Barrnap |
+| barrnap_5.8s | Number of 5.8S rRNA genes, reported by Barrnap |
+| barrnap_28s | Number of 28S rRNA genes, reported by Barrnap |
+| custom_trna_uniq | Number of unique tRNA genes, reported by tRNAscan-SE |
+| bin_status | Genome bin quality ranking (HQ, MQ, LQ or Contaminated), based on EukCC completeness and contamination estimates |
+| rrna_euk_tax | Genome bin taxonomy, based on 18S rRNA classification to the eukaryotic rRNA reference database |
 | rrna_euk_tophit | Percent identity of the top hit in the eukaryotic rRNA reference database, reported by Usearch |
 | rrna_euk_alnlen | Alignment length (bp) of the top hit in the eukaryotic rRNA reference database, reported by Usearch |
-| rrna_euk_note | Note for the eukaryotic rRNA classification |
+| rrna_euk_note | Note for the eukaryotic rRNA classification (e.g. `Discordant multi-rRNA taxonomy.`, `Low rRNA identity.`, `Low rRNA alignment length.`) |
 | wf_name | Workflow output name |
 | wf_read_mode | Workflow long-read mode |
 | wf_bin_mode | Workflow binning mode |
@@ -191,7 +196,7 @@
 | cpu_time | Total CPU time (user + system), in seconds |
 | wf_name | Workflow output name |
 | wf_read_mode | Workflow long-read mode |
-| wf_binning_mode | Workflow binning mode |
+| wf_bin_mode | Workflow binning mode |
 | wf_v | Workflow version |
 | wf_date | Date of workflow completion |
 
@@ -233,6 +238,7 @@
 | filtering | length | Metagenome filtering based on contig length |
 | filtering | tiara | Detection of eukaryotic contigs with Tiara |
 | filtering | whokaryote | Detection of eukaryotic contigs with Whokaryote |
+| filtering | eukskip | Selection of all contigs for binning, when filtering of eukaryotic contigs is skipped |
 | filtering | eukaryotes | Separation of eukaryotic contigs from the metagenome |
 | singletons | circ | Extraction of circular contigs as separate genomes |
 | singletons | lin | Extraction of linear contigs as separate genomes |
@@ -265,11 +271,14 @@
 | cleanup | prebin | Removal of temporary files generated before binning |
 | cleanup | postbin | Removal of temporary files generated after binning |
 | cleanup | proc | Removal of temporary files generated during genome analysis |
-| annotation | bakta | Bin annotation with Bakta (per-bin) |
+| annotation | bakta | Prokaryotic bin annotation with Bakta (per-bin) |
 | annotation | bakta-sum | Summary of Bakta annotation statistics |
-| annotation | trnascan | Counting of tRNA genes with tRNAscan-SE (per-bin) |
-| annotation | trnascan-sum | Summary of tRNAscan-SE results |
-| annotation | barrnap | Counting of rRNA genes with Barrnap |
+| annotation | trnascan-prok | Counting of tRNA genes in prokaryotic bins with tRNAscan-SE (per-bin) |
+| annotation | trnascan-euk | Counting of tRNA genes in eukaryotic bins with tRNAscan-SE (per-bin) |
+| annotation | trnascan-prok-sum | Summary of tRNAscan-SE results for prokaryotic bins |
+| annotation | trnascan-euk-sum | Summary of tRNAscan-SE results for eukaryotic bins |
+| annotation | barrnap-prok | Counting of rRNA genes in prokaryotic bins with Barrnap |
+| annotation | barrnap-euk | Counting of rRNA genes in eukaryotic bins with Barrnap |
 | annotation | aggregate | Aggregation of bin annotation results |
 | taxonomy | gtdb | Bin taxonomic classification with GTDB-tk |
 | taxonomy | metabuli | Contig taxonomic classification with Metabuli |
