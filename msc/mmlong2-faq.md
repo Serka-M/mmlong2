@@ -49,6 +49,10 @@
 * Yes, eukaryotic genome recovery can be enabled with the `--bin_eukaryote` option (off by default), or run on its own by also adding `--skip_prokaryote`.
 * Eukaryotic contigs are binned with multiple binners (incl. REMAG), quality-checked with EukCC, and analysed further with BUSCO and 18S rRNA gene classification, with results reported in `<output_name>_bins_euk.tsv`.
 
+#### Why do the prokaryotic and eukaryotic rRNA results overlap?
+* The small subunit rRNA gene is highly conserved, so [Barrnap](https://github.com/tseemann/barrnap) can tag prokaryotic 16S rRNA genes as 18S and vice versa. The same gene may therefore appear in both `<output_name>_rrna_prok.fa` and `<output_name>_rrna_euk.fa`.
+* Use the taxonomy columns (`rrna_prok_tax`, `rrna_euk_tax`) to tell them apart: sequences assigned to Bacteria or Archaea in the eukaryotic rRNA database are most likely prokaryotic.
+
 #### What about viral genomes and plasmids?
 * At the moment, mmlong2 does not identify or recover viral genomes or plasmids.
 * For this, we recommend running [geNomad](https://github.com/apcamargo/genomad) on the metagenome assembly produced by mmlong2 (`<output_name>_assembly.fasta`).
